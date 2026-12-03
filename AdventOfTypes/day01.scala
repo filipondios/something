@@ -31,7 +31,7 @@ def undistribute[A,B,C](input: Either[(A, B), (A,C)]): (A, Either[B, C]) =
     case Left((a, b)) => (a, Left(b))
     case Right((a, c)) => (a, Right(c))
 
-@main def run(): Unit =
+@main def day01(): Unit =
   // prove that f(x) works for types [A,B,C]
   val test1 = distribute((42, Left("hello")))
   assert(test1 == Left((42, "hello")))
