@@ -42,10 +42,17 @@ main = do
     let output2 = ["57", "43", "76"]
     let output3 = ["55", "45", "78"]
 
-    -- Test & run part 1 (top ids)
+    -- Test & run part 1 (most common ids)
     let map1 = idsFreq input1
     let vec1 = topIds output1
     let mult1 = multIds output2
     out1 <- part1 "input.txt"
     putStrLn ("Part1 (Test): " ++ (show map1) ++ " -> " ++ (show vec1) ++ " -> " ++ (show mult1))
     putStrLn ("Part1 (Out): " ++ (show out1))
+
+    -- Test & run part 2 (least common ids)
+    let vec2 = botIds output1
+    let mult2 = multIds output3
+    out2 <- part2 "input.txt"
+    putStrLn ("Part2 (Test): " ++ (show map1) ++ " -> " ++ (show vec2) ++ " -> " ++ (show mult2))
+    putStrLn ("Part2 (Out): " ++ (show out2))
