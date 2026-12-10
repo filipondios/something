@@ -1,7 +1,7 @@
 
 defmodule Aoc2026.Day02 do
   @behaviour Aoc2026.Day
-  @cycle_len 5
+  @cycle_len 6
 
   defp idx(?r), do: 0
   defp idx(?o), do: 1
@@ -10,11 +10,17 @@ defmodule Aoc2026.Day02 do
   defp idx(?b), do: 4
   defp idx(?v), do: 5
 
+  @spec distance(integer(), integer()) :: integer()
   defp distance(u, v) do
     case rem(idx(v) - idx(u) + @cycle_len, @cycle_len) do
       0 -> @cycle_len
       d -> d
     end
+  end
+
+  defp walk(_, []), do: 0
+  defp walk(x, [y | rest]) do    
+    distance(x, y) + walk(y, rest)
   end
 
   @impl true
@@ -25,13 +31,7 @@ defmodule Aoc2026.Day02 do
 
   @impl true
   def part1(input) do
-    part1(input, 0)
-  end
-
-  defp part1([], acc), do: acc
-  defp part1([_], acc), do: acc
-  defp part1([x, y | rest], acc) do
-    part1(rest, acc + distance(x, y))
+    walk(?r, input)
   end
 
   @impl true
