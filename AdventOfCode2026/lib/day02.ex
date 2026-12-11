@@ -18,9 +18,9 @@ defmodule Aoc2026.Day02 do
     end
   end
 
-  defp walk(_, []), do: 0
-  defp walk(x, [y | rest]) do    
-    distance(x, y) + walk(y, rest)
+  defp walk([], _), do: 0
+  defp walk([y | rest], x) do
+    distance(x, y) + walk(rest, y)
   end
 
   @impl true
@@ -31,12 +31,16 @@ defmodule Aoc2026.Day02 do
 
   @impl true
   def part1(input) do
-    walk(?r, input)
+    walk(input, ?r)
   end
 
   @impl true
   def part2(input) do
     input
+    |> Enum.sort_by(fn
+      ?r -> {0, 0}
+      ov -> {1, -idx(ov)}
+    end) |> walk(?r)
   end
 end
 
