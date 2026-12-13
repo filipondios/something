@@ -1,4 +1,2 @@
-target/
-.bsp/
-.bloop/
-.metals/
+/.zig-cache/
+/zig-out/
